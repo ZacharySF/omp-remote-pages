@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<meta name="apple-mobile-web-app-title" content="omp">
+		<meta name="theme-color" content="#0c0e13">
+		<title>omp</title>
+		<script>
+			// The last theme the hub sent, before first paint, so the page never flashes the default colours.
+			try {
+				var theme = JSON.parse(localStorage.getItem("omp-remote.theme"));
+				var style = document.documentElement.style;
+				for (var key in theme.palette) {
+					style.setProperty("--" + key.replace(/[A-Z]/g, function (letter) { return "-" + letter.toLowerCase(); }), theme.palette[key]);
+				}
+				style.setProperty("--opacity", theme.opacity);
+				style.setProperty("--radius", theme.cornerRadius + "px");
+				style.setProperty("--control-radius", theme.controlRadius + "px");
+				style.setProperty("--gap", theme.gaps + "px");
+				document.querySelector('meta[name="theme-color"]').content = theme.palette.background;
+			} catch (error) {}
+		</script>
+		<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./favicon.png">
+		
+		
+	<link rel="stylesheet" crossorigin href="./index-b3a34c85.css"><script type="module" crossorigin src="./index-ba2jymwb.js"></script></head>
+	<body>
+		<div id="app"></div>
+		
+	</body>
+</html>
